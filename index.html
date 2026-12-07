@@ -6,6 +6,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Magnólia: O melhor para sua beleza</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="icon" href="imagem/icon.png">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:300,400,500,600,700&display=block">
   <!--Nesse ponto ainda não pensei em todos os css, mas, por enquanto farei um separado para cada elemento que acredito precisar de mais atenção ou vou fazer uma coisa diferente, este é para o menu e o banner.-->
@@ -19,6 +20,10 @@
 </head>
 
 <body>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+  <script src="js/menu.js"></script>
   <header class="Menu">
     <nav class="menu">
       <!-- Logo com link para pagina inicial-->
@@ -31,23 +36,26 @@
         <li><a href="#sobre-a-marca">Sobre nós</a></li>
         <li><a href="cuidados.html">Cuidados</a></li>
       </ul>
-      <a href="perfil.html" class="perfil" role="img" aria-label="Conta"></a>
+      <div class="menu__icones">
+        <a href="carrinho.html" class="carrinho" role="img" aria-label="Carrinho"></a>
+        <a href="perfil.html" class="perfil" role="img" aria-label="Conta"></a>
+      </div>
 
-       <!-- Botão sanduíche: só aparece em telas pequenas -->
-    <button type="button" class="hamburguer" id="botao-menu"
-            aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-links">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
+      <!-- Botão sanduíche: só aparece em telas pequenas -->
+      <button type="button" class="hamburguer" id="botao-menu" aria-label="Abrir menu" aria-expanded="false"
+        aria-controls="menu-links">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
     </nav>
   </header>
   <section class="banner_conteinner">
     <img class="banner" src="imagem/R (1).png" alt="Banner Magnólia">
     <!--botão sobre o banner-->
     <div class="banner__botao">
-    <a href="#mais-vendidos">Ver favoritos</a>
-  </div>
+      <a href="#mais-vendidos">Ver favoritos</a>
+    </div>
   </section>
   <!-- Barra de navegação por categorias "circulos da página"-->
   <section class="barra_nav">
@@ -100,25 +108,25 @@
         <img src="imagem/produtos/serum.png" alt="Sérum facial Magnólia">
         <h3 class="produto__nome">Sérum Facial</h3>
         <p class="produto__preco">R$ 59,90</p>
-        <a href="  " class="produto__botao">Ver produto</a>
+        <a href="tela_produto.html?produto=serum" class="produto__botao">Ver produto</a>
       </article>
       <article class="produto">
         <img src="imagem/produtos/creme.png" alt="Creme facial Magnólia">
         <h3 class="produto__nome">Creme Facial</h3>
         <p class="produto__preco">R$ 69,90</p>
-        <a href="  " class="produto__botao">Ver produto</a>
+        <a href="tela_produto.html?produto=creme" class="produto__botao">Ver produto</a>
       </article>
       <article class="produto">
         <img src="imagem/produtos/sombra.png" alt="Sombra de olhos Magnólia">
         <h3 class="produto__nome">Paleta de Sombra</h3>
         <p class="produto__preco">R$ 90,90</p>
-        <a href="  " class="produto__botao">Ver produto</a>
+        <a href="tela_produto.html?produto=sombra" class="produto__botao">Ver produto</a>
       </article>
       <article class="produto">
         <img src="imagem/produtos/kit2.png" alt="Kit de cuidados com a pele Magnólia">
         <h3 class="produto__nome">Kit de Cuidados</h3>
         <p class="produto__preco">R$ 129,90</p>
-        <a href="  " class="produto__botao">Ver produto</a>
+        <a href="tela_produto.html?produto=kit2" class="produto__botao">Ver produto</a>
       </article>
     </div>
   </section>
@@ -164,23 +172,23 @@
 
       <div class="sobre_marca__texto">
         <h3 id="sobre-titulo" class="sobre_marca__titulo2">Nossa história</h2>
-        <p class="sobre_marca__historia">
-          A Magnólia nasceu de uma ideia simples: <strong>cuidar da pele é um ato de carinho</strong>.
-          Começamos como um pequeno projeto e hoje reunimos skincare, maquiagem e kits
-          pensados para <em>realçar a beleza natural</em> de cada pessoa.
-        </p>
+          <p class="sobre_marca__historia">
+            A Magnólia nasceu de uma ideia simples: <strong>cuidar da pele é um ato de carinho</strong>.
+            Começamos como um pequeno projeto e hoje reunimos skincare, maquiagem e kits
+            pensados para <em>realçar a beleza natural</em> de cada pessoa.
+          </p>
 
-        <h3 class="sobre_marca__subtitulo">Nosso objetivo</h3>
-        <p class="sobre_marca__objetivo">
-          Oferecer produtos de qualidade e acessíveis, que fazem bem à pele e à autoestima.
-        </p>
+          <h3 class="sobre_marca__subtitulo">Nosso objetivo</h3>
+          <p class="sobre_marca__objetivo">
+            Oferecer produtos de qualidade e acessíveis, que fazem bem à pele e à autoestima.
+          </p>
 
-        <!-- Lista de valores da marca -->
-        <ul class="sobre_marca__valores">
-          <li>Ingredientes que cuidam</li>
-          <li>Beleza para todas as peles</li>
-          <li>Atendimento próximo e acolhedor</li>
-        </ul>
+          <!-- Lista de valores da marca -->
+          <ul class="sobre_marca__valores">
+            <li>Ingredientes que cuidam</li>
+            <li>Beleza para todas as peles</li>
+            <li>Atendimento próximo e acolhedor</li>
+          </ul>
       </div>
 
     </div>

@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Cuidados com a pele | Magnólia</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="icon" href="imagem/icon.png">
-  <!-- Fontes externas: Montserrat (texto) e Playfair Display (destaques) -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:300,400,500,600,700&display=block">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Playfair+Display:400,600i&display=block">
   <link rel="stylesheet" href="css/banner_menu.css">
@@ -15,6 +16,10 @@
 </head>
 
 <body>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+  <script src="js/menu.js"></script>
   <header class="Menu">
     <nav class="menu">
       <a href="index.html" class="logo" role="img" aria-label="Magnólia"></a>
@@ -25,7 +30,8 @@
 
         <!-- Item com dropdown: o submenu leva às seções desta página -->
         <li class="dropdown">
-          <a href="cuidados.html" class="ativo" aria-current="page">Cuidados <span class="seta" aria-hidden="true">▾</span></a>
+          <a href="cuidados.html" class="ativo" aria-current="page">Cuidados <span class="seta"
+              aria-hidden="true">▾</span></a>
           <ul class="dropdown__menu">
             <li><a href="#rotina">Rotina de pele</a></li>
             <li><a href="#passos">3 passos básicos</a></li>
@@ -35,10 +41,13 @@
           </ul>
         </li>
       </ul>
-      <a href="perfil.html" class="perfil" role="img" aria-label="Conta"></a>
+      <div class="menu__icones">
+        <a href="carrinho.html" class="carrinho" role="img" aria-label="Carrinho"></a>
+        <a href="perfil.html" class="perfil" role="img" aria-label="Conta"></a>
+      </div>
 
-      <button type="button" class="hamburguer" id="botao-menu"
-        aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-links">
+      <button type="button" class="hamburguer" id="botao-menu" aria-label="Abrir menu" aria-expanded="false"
+        aria-controls="menu-links">
         <span></span>
         <span></span>
         <span></span>
@@ -93,26 +102,26 @@
     <section class="secao" id="passos" aria-labelledby="titulo-passos">
       <h2 id="titulo-passos">Os 3 passos básicos</h2>
 
-      <svg class="grafico_passos" viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg"
-        role="img" aria-labelledby="svg-titulo svg-desc">
+      <svg class="grafico_passos" viewBox="0 0 600 200" xmlns="http://www.w3.org/2000/svg" role="img"
+        aria-labelledby="svg-titulo svg-desc">
         <title id="svg-titulo">Rotina em 3 passos</title>
         <desc id="svg-desc">Três círculos ligados por uma linha: 1 limpar, 2 hidratar, 3 proteger.</desc>
 
         <!-- linha que liga os círculos -->
-        <line x1="100" y1="80" x2="500" y2="80" class="svg_linha"/>
+        <line x1="100" y1="80" x2="500" y2="80" class="svg_linha" />
 
         <!-- passo 1 -->
-        <circle cx="100" cy="80" r="48" class="svg_c1"/>
+        <circle cx="100" cy="80" r="48" class="svg_c1" />
         <text x="100" y="92" class="svg_numero">1</text>
         <text x="100" y="165" class="svg_rotulo">Limpar</text>
 
         <!-- passo 2 -->
-        <circle cx="300" cy="80" r="48" class="svg_c2"/>
+        <circle cx="300" cy="80" r="48" class="svg_c2" />
         <text x="300" y="92" class="svg_numero">2</text>
         <text x="300" y="165" class="svg_rotulo">Hidratar</text>
 
         <!-- passo 3 -->
-        <circle cx="500" cy="80" r="48" class="svg_c3"/>
+        <circle cx="500" cy="80" r="48" class="svg_c3" />
         <text x="500" y="92" class="svg_numero">3</text>
         <text x="500" y="165" class="svg_rotulo">Proteger</text>
       </svg>
@@ -158,7 +167,8 @@
 
       <p class="p_justificado">
         Em caso de dúvida, procure um dermatologista. Para saber mais, visite o site da
-        <a href="https://www.sbd.org.br" target="_blank" rel="noopener noreferrer" class="link_texto">Sociedade Brasileira de Dermatologia</a>.
+        <a href="https://www.sbd.org.br" target="_blank" rel="noopener noreferrer" class="link_texto">Sociedade
+          Brasileira de Dermatologia</a>.
       </p>
     </section>
 
@@ -166,7 +176,10 @@
     <section class="secao" id="video" aria-labelledby="titulo-video">
       <h2 id="titulo-video">Aprenda na prática</h2>
       <div class="video">
-        <iframe width="560" height="315" src="https://www.youtube.com/embed/rfktT1iHrLY?si=c7yj0-CucjmPZn94" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <iframe width="560" height="315" src="https://www.youtube.com/embed/rfktT1iHrLY?si=c7yj0-CucjmPZn94"
+          title="YouTube video player" frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
       </div>
     </section>
 

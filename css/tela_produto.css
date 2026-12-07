@@ -1,0 +1,177 @@
+.btn-magnolia {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #e0679f;
+    --bs-btn-border-color: #e0679f;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #2f3354;
+    --bs-btn-hover-border-color: #2f3354;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #2f3354;
+    --bs-btn-active-border-color: #2f3354;
+    --bs-btn-focus-shadow-rgb: 224, 103, 159;
+    --bs-btn-border-radius: 24px;
+    font-weight: 600;
+}
+
+/* botão com contorno */
+.btn-outline-magnolia {
+    --bs-btn-color: #2f3354;
+    --bs-btn-border-color: #e0679f;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #e0679f;
+    --bs-btn-hover-border-color: #e0679f;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #e0679f;
+    --bs-btn-active-border-color: #e0679f;
+    --bs-btn-focus-shadow-rgb: 224, 103, 159;
+    --bs-btn-border-radius: 24px;
+    font-weight: 600;
+}
+
+/* breadcrumb */
+.breadcrumb a {
+    color: #e0679f;
+    text-decoration: none;
+}
+
+.breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.breadcrumb-item.active {
+    color: #2f3354;
+}
+
+/* foto do produto */
+.produto_foto img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 8px 22px rgba(47, 51, 84, 0.15);
+}
+
+.produto_titulo {
+    margin-bottom: 12px;
+    font-size: 2rem;
+    font-weight: 600;
+    color: #2f3354;
+}
+
+.produto_preco {
+    margin-bottom: 12px;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #e0679f;
+}
+
+.produto_preco_card {
+    font-weight: 700;
+    color: #e0679f;
+}
+
+.text-justify {
+    text-align: justify;
+    color: #2f3354;
+}
+
+/* selos com tooltip */
+.selo {
+    background-color: #fbeaf2;
+    color: #2f3354;
+    font-weight: 600;
+    cursor: help;
+}
+
+/* caixas de detalhes */
+.caixa_detalhe {
+    padding: 20px 24px;
+    border-radius: 16px;
+    background-color: #fbeaf2;
+    color: #2f3354;
+}
+
+.caixa_detalhe .h5 {
+    color: #e0679f;
+    font-weight: 600;
+}
+
+/* título de seção com a linha curta rosa, igual ao resto do site */
+.titulo_secao {
+    position: relative;
+    margin-bottom: 28px;
+    padding-bottom: 14px;
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-align: center;
+    color: #2f3354;
+}
+
+.titulo_secao::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 70px;
+    height: 3px;
+    border-radius: 2px;
+    background-color: #e0679f;
+    transform: translateX(-50%);
+}
+
+/* barras de progresso com texto dentro */
+.progress {
+    --bs-progress-height: 1.6rem;
+    --bs-progress-font-size: 0.85rem;
+    --bs-progress-bg: #f3e6ed;
+    --bs-progress-bar-bg: #e0679f;
+    --bs-progress-border-radius: 999px;
+    font-weight: 700;
+}
+
+/* cartões dos produtos relacionados */
+.card_produto {
+    border: 3px solid transparent;
+    border-radius: 14px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+
+.card_produto:hover,
+.card_produto:focus-within {
+    border-color: #e0679f;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 22px rgba(224, 103, 159, 0.25);
+}
+
+.card_produto .card-img-top {
+    aspect-ratio: 1;
+    object-fit: cover;
+}
+
+.card_produto .card-title {
+    color: #2f3354;
+}
+
+/* modal */
+.modal-title {
+    color: #2f3354;
+    font-weight: 600;
+}
+
+.modal-content {
+    border-radius: 20px;
+}
+
+/* o rodapé acompanha a largura toda da tela */
+.rodape {
+    margin-top: 60px;
+}
+
+@media (max-width: 575.98px) {
+    .produto_titulo,
+    .produto_preco {
+        font-size: 1.6rem;
+    }
+}

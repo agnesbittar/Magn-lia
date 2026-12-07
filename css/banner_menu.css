@@ -64,7 +64,7 @@ select {
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.25s ease;
-}
+}  
 
 .menu .links a:hover::after,
 .menu .links a.ativo::after {
@@ -79,18 +79,33 @@ select {
     background: url("../imagem/logo.svg") no-repeat left center / contain;
 }
 
-/* ícone de perfil à direita */
-.menu .perfil {
+.menu .menu__icones {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.menu .perfil,
+.menu .carrinho {
     display: flex;
     align-items: center;
     justify-content: center;
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    color: #2f3354; /* azul-marinho da marca */
+    color: #2f3354;
     transition: background-color 0.2s;
-    background: url("../imagem/perfil.png") no-repeat left center / contain;
+    background-repeat: no-repeat;
+    background-position: left center;
+    background-size: contain;
+}
 
+.menu .perfil   { background-image: url("../imagem/perfil.png"); }
+.menu .carrinho { background-image: url("../imagem/carrinho.png"); }
+
+.menu .perfil:hover,
+.menu .carrinho:hover {
+    background-color: #f6e3ec;
 }
 
 .menu .perfil:hover {
@@ -104,6 +119,14 @@ select {
     stroke: currentColor;
     stroke-width: 1.8;
     stroke-linecap: round;
+}
+
+.menu .carrinho {
+    width: 46px;                      
+    height: 46px;
+    padding: 6px;                     
+    background-origin: content-box;
+    background-position: center;
 }
 
 .banner {
@@ -186,9 +209,15 @@ html {
     }
 
     .menu .perfil {
-        width: 34px;
-        height: 34px;
-    }
+    width: 28px;
+    height: 28px;
+}
+
+.menu .carrinho {
+    width: 40px;
+    height: 40px;
+    padding: 5px;
+}
 }
 /* o painel de links se posiciona em relação ao header */
 .Menu {
@@ -239,10 +268,10 @@ html {
         display: flex;
     }
 
-    .menu .perfil {
-        margin-left: auto;   /* empurra perfil e sanduíche para a direita */
-        margin-right: 6px;
-    }
+    .menu .menu__icones {
+    margin-left: auto;   /* empurra os ícones e o sanduíche para a direita */
+    margin-right: 6px;
+}
 
     .menu .links {
         position: absolute;

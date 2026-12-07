@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- O título é trocado pelo JavaScript conforme o produto -->
+  <title>Produto | Magnólia</title>
+  <link rel="icon" href="imagem/icon.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:300,400,500,600,700&display=block">
+  <!-- Bootstrap primeiro, para os nossos CSS terem prioridade -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/banner_menu.css">
+  <link rel="stylesheet" href="css/rodape.css">
+  <link rel="stylesheet" href="css/tela_produto.css">
+</head>
+
+<body>
+
+  <!-- Menu igual ao das outras páginas -->
+  <header class="Menu">
+    <nav class="menu">
+      <!-- Logo com link para a página inicial -->
+      <a href="index.html" class="logo" role="img" aria-label="Magnólia"></a>
+      <ul class="links" id="menu-links">
+        <!-- Nesta página, o link ativo é o de Produtos -->
+        <li><a href="index.html">Home</a></li>
+        <li><a href="produtos.html" class="ativo" aria-current="page">Produtos</a></li>
+        <li><a href="index.html#sobre-a-marca">Sobre nós</a></li>
+        <li><a href="cuidados.html">Cuidados</a></li>
+      </ul>
+
+      <!-- Ícones da direita (com tooltips do Bootstrap) -->
+      <div class="menu__icones">
+        <a href="carrinho.html" class="carrinho" role="img" aria-label="Carrinho"
+          data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Meu carrinho"></a>
+        <a href="perfil.html" class="perfil" role="img" aria-label="Conta"
+          data-bs-toggle="tooltip" data-bs-placement="bottom" data-bs-title="Minha conta"></a>
+      </div>
+
+      <!-- Botão sanduíche: só aparece em telas pequenas -->
+      <button type="button" class="hamburguer" id="botao-menu"
+        aria-label="Abrir menu" aria-expanded="false" aria-controls="menu-links">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </nav>
+  </header>
+
+  <main class="container py-4">
+
+    <!-- Caminho de navegação (preenchido pelo JavaScript) -->
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="index.html">Início</a></li>
+        <li class="breadcrumb-item"><a href="produtos.html">Produtos</a></li>
+        <li class="breadcrumb-item"><a href="produtos.html" id="crumb-categoria">Categoria</a></li>
+        <li class="breadcrumb-item active" aria-current="page" id="crumb-produto">Produto</li>
+      </ol>
+    </nav>
+
+    <!-- Grid System: linhas e colunas -->
+    <section class="row g-4 align-items-center" aria-labelledby="nome-produto">
+
+      <div class="col-12 col-md-6">
+        <figure class="produto_foto m-0">
+          <img src="imagem/produtos/serum.png" class="img-fluid" alt="Produto Magnólia" id="foto-produto">
+        </figure>
+      </div>
+
+      <div class="col-12 col-md-6">
+        <h1 id="nome-produto" class="produto_titulo">Carregando...</h1>
+
+        <p class="mb-3 d-flex flex-wrap gap-2" id="selos"></p>
+
+        <p class="produto_preco" id="preco-produto">R$ 0,00</p>
+
+        <p class="text-justify" id="descricao-produto"></p>
+
+        <!-- Dropdown para escolher tamanho, tom ou versão -->
+        <div class="row g-3 align-items-end mb-3">
+          <div class="col-7">
+            <span class="form-label d-block fw-semibold" id="rotulo-opcao">Tamanho</span>
+            <div class="dropdown">
+              <button class="btn btn-outline-magnolia dropdown-toggle w-100" type="button"
+                id="botao-opcao" data-bs-toggle="dropdown" aria-expanded="false"
+                aria-labelledby="rotulo-opcao botao-opcao"></button>
+              <ul class="dropdown-menu w-100" id="menu-opcoes"></ul>
+            </div>
+          </div>
+          <div class="col-5">
+            <label for="quantidade" class="form-label fw-semibold">Quantidade</label>
+            <input type="number" class="form-control" id="quantidade" name="quantidade"
+              min="1" max="10" value="1">
+          </div>
+        </div>
+
+        <!-- Botão que aciona o Modal -->
+        <button type="button" class="btn btn-magnolia btn-lg w-100"
+          data-bs-toggle="modal" data-bs-target="#modalCarrinho">
+          Adicionar ao carrinho
+        </button>
+      </div>
+    </section>
+
+    <section class="row g-4 mt-4" aria-label="Detalhes do produto">
+      <div class="col-12 col-md-6">
+        <div class="caixa_detalhe h-100">
+          <h2 class="h5">Como usar</h2>
+          <ol class="mb-0" id="como-usar"></ol>
+        </div>
+      </div>
+      <div class="col-12 col-md-6">
+        <div class="caixa_detalhe h-100">
+          <h2 class="h5">Benefícios</h2>
+          <ul class="mb-0" id="beneficios"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="mt-5" aria-labelledby="titulo-avaliacao">
+      <h2 class="titulo_secao" id="titulo-avaliacao">O que as clientes acham</h2>
+      <p class="text-center text-secondary small">Notas de exemplo para o trabalho.</p>
+
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-8" id="avaliacoes"></div>
+      </div>
+    </section>
+
+    <section class="mt-5" aria-labelledby="titulo-relacionados">
+      <h2 class="titulo_secao" id="titulo-relacionados">Você também pode gostar</h2>
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4" id="relacionados"></div>
+    </section>
+
+  </main>
+
+  <!-- Rodapé do site -->
+  <footer class="rodape" id="contato">
+    <div class="rodape__grade">
+
+      <div class="rodape__marca">
+        <a href="index.html" class="rodape__logo" role="img" aria-label="Magnólia"></a>
+        <p>Beleza que começa no cuidado. Produtos pensados para realçar a sua beleza natural.</p>
+      </div>
+
+      <nav class="rodape__coluna" aria-label="Links do rodapé">
+        <h3>Navegue</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="produtos.html">Produtos</a></li>
+          <li><a href="index.html#sobre-a-marca">Sobre nós</a></li>
+          <li><a href="cuidados.html">Cuidados</a></li>
+        </ul>
+      </nav>
+
+      <div class="rodape__coluna">
+        <h3>Contato</h3>
+        <ul>
+          <li><a href="mailto:contato@magnolia.com.br">contato@magnolia.com.br</a></li>
+          <li><a href="tel:+5568999999999">(68) 99999-9999</a></li>
+          <li>Rio Branco, Acre</li>
+        </ul>
+      </div>
+
+      <div class="rodape__coluna">
+        <h3>Siga a Magnólia</h3>
+        <ul>
+          <li><a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://www.youtube.com" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+          <li><a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+        </ul>
+      </div>
+
+    </div>
+    <p class="rodape__copy">© 2026 Magnólia. Todos os direitos reservados.</p>
+  </footer>
+  <div class="modal fade" id="modalCarrinho" tabindex="-1" aria-labelledby="modalTitulo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="modalTitulo">Produto adicionado!</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <div class="d-flex align-items-center gap-3">
+            <img src="imagem/produtos/serum.png" id="modal-imagem" width="80" height="80" class="rounded object-fit-cover" alt="">
+            <div>
+              <p class="mb-1 fw-semibold" id="modal-nome"></p>
+              <p class="mb-0 small">
+                <span id="modal-opcao-nome">Tamanho</span>: <span id="modal-opcao"></span> ·
+                Quantidade: <span id="modal-quantidade">1</span>
+              </p>
+            </div>
+          </div>
+          <p class="mt-3 mb-0">Total: <strong id="modal-total"></strong></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-magnolia" data-bs-dismiss="modal">Continuar comprando</button>
+          <a href="carrinho.html" class="btn btn-magnolia">Ir para o carrinho</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+  <!-- Menu sanduíche do site -->
+  <script src="js/menu.js"></script>
+  <!-- Primeiro os dados, depois o código que usa os dados -->
+  <script src="js/produtos_dados.js"></script>
+  <script src="js/tela_produto.js"></script>
+</body>
+
+</html>
