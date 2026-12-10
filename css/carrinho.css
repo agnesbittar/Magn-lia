@@ -1,0 +1,529 @@
+/* Página do carrinho */
+
+.carrinho_pagina {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 48px 20px;
+}
+
+.carrinho_pagina__titulo {
+    margin: 0 0 8px;
+    font-size: 32px;
+    font-weight: 600;
+    text-align: center;
+    color: #2f3354;
+}
+
+.carrinho_pagina__texto {
+    margin: 0 0 32px;
+    text-align: center;
+    color: #2f3354;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* carrinho vazio */
+.carrinho_vazio {
+    padding: 40px 24px;
+    border-radius: 20px;
+    background-color: #fbeaf2;
+    text-align: center;
+    color: #2f3354;
+}
+
+.carrinho_vazio__titulo {
+    margin: 0 0 4px;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.carrinho_vazio p {
+    margin: 0 0 20px;
+}
+
+/* botão feito com div */
+.botao_div {
+    display: inline-block;
+    border-radius: 30px;
+    background-color: #e0679f;
+    box-shadow: 0 6px 14px rgba(224, 103, 159, 0.35);
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.botao_div a {
+    display: block;
+    padding: 12px 32px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.botao_div:hover,
+.botao_div:focus-within {
+    background-color: #2f3354;
+    transform: translateY(-2px);
+}
+
+/* duas colunas: itens e resumo */
+.carrinho_grade {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 32px;
+    align-items: start;
+}
+
+.carrinho_subtitulo {
+    margin: 0 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 3px solid #e0679f;
+    font-size: 22px;
+    font-weight: 600;
+    color: #2f3354;
+}
+
+.carrinho_contagem {
+    font-size: 15px;
+    font-weight: 500;
+    color: #6b6e88;
+}
+
+/* lista de itens */
+.carrinho_lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 16px;
+}
+
+.item {
+    display: grid;
+    grid-template-columns: 90px 1fr auto;
+    grid-template-areas:
+        "foto info total"
+        "foto qtd  remover";
+    gap: 8px 16px;
+    align-items: center;
+    padding: 14px;
+    border-radius: 16px;
+    background-color: #fff;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.item__foto {
+    grid-area: foto;
+    display: block;
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.item__info {
+    grid-area: info;
+}
+
+.item__nome {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.item__nome a {
+    color: #2f3354;
+    text-decoration: none;
+}
+
+.item__nome a:hover {
+    color: #e0679f;
+}
+
+.item__detalhe {
+    margin: 0;
+    font-size: 14px;
+    color: #6b6e88;
+}
+
+.item__total {
+    grid-area: total;
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    text-align: right;
+    color: #e0679f;
+}
+
+/* controle de quantidade: - 1 + */
+.item__quantidade {
+    grid-area: qtd;
+    display: inline-flex;
+    align-items: center;
+    justify-self: start;
+    border: 2px solid #e6d3dc;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.item__quantidade button {
+    width: 34px;
+    height: 34px;
+    border: none;
+    background-color: #fbeaf2;
+    color: #2f3354;
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.item__quantidade button:hover:not(:disabled),
+.item__quantidade button:focus-visible {
+    background-color: #e0679f;
+    color: #fff;
+}
+
+.item__quantidade button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.item__quantidade span {
+    min-width: 36px;
+    text-align: center;
+    font-weight: 600;
+    color: #2f3354;
+}
+
+.item__remover {
+    grid-area: remover;
+    justify-self: end;
+    padding: 0;
+    border: none;
+    background: none;
+    color: #b0316d;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.item__remover:hover {
+    color: #2f3354;
+}
+
+/* links de ação abaixo da lista */
+.carrinho_acoes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.link_destaque {
+    color: #e0679f;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.link_destaque:hover {
+    color: #2f3354;
+}
+
+.link_botao {
+    padding: 0;
+    border: none;
+    background: none;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* resumo do pedido */
+.resumo {
+    position: sticky;
+    top: 16px;
+    padding: 24px;
+    border-radius: 20px;
+    background-color: #fff;
+    box-shadow: 0 6px 20px rgba(47, 51, 84, 0.12);
+}
+
+.resumo__linhas {
+    margin: 0 0 12px;
+}
+
+.resumo__linha {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    color: #2f3354;
+}
+
+.resumo__linha dt,
+.resumo__linha dd {
+    margin: 0;
+}
+
+.resumo__linha dt {
+    font-weight: 400;
+}
+
+.resumo__linha--desconto dd {
+    color: #1e6b3f;
+    font-weight: 600;
+}
+
+.resumo__linha--total {
+    margin-top: 6px;
+    padding-top: 12px;
+    border-top: 2px solid #f0d9e4;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.resumo__linha--total dd {
+    color: #e0679f;
+}
+
+.resumo__frete {
+    margin: 0 0 16px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background-color: #fbeaf2;
+    font-size: 13px;
+    color: #2f3354;
+}
+
+/* cupom */
+.resumo label {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #2f3354;
+}
+
+.cupom {
+    display: flex;
+    gap: 8px;
+}
+
+.cupom input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 14px;
+    border: 2px solid #e6d3dc;
+    border-radius: 12px;
+    font-size: 15px;
+    text-transform: uppercase;
+    color: #2f3354;
+}
+
+.cupom input:focus {
+    outline: none;
+    border-color: #e0679f;
+    box-shadow: 0 0 0 3px rgba(224, 103, 159, 0.2);
+}
+
+.cupom__mensagem {
+    min-height: 1.5em;
+    margin: 4px 0 12px;
+    font-size: 13px;
+}
+
+.cupom__mensagem.ok   { color: #1e6b3f; }
+.cupom__mensagem.erro { color: #d93025; }
+
+/* botões */
+.botao_principal,
+.botao_secundario {
+    border: none;
+    border-radius: 24px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.botao_principal {
+    width: 100%;
+    padding: 12px;
+    background-color: #e0679f;
+    color: #fff;
+    font-size: 16px;
+}
+
+.botao_secundario {
+    padding: 0 20px;
+    background-color: #2f3354;
+    color: #fff;
+}
+
+.botao_principal:hover,
+.botao_principal:focus-visible {
+    background-color: #2f3354;
+    transform: translateY(-2px);
+}
+
+.botao_secundario:hover,
+.botao_secundario:focus-visible {
+    background-color: #e0679f;
+}
+
+/* tablet: resumo vai para baixo da lista */
+@media (max-width: 860px) {
+    .carrinho_grade {
+        grid-template-columns: 1fr;
+    }
+
+    .resumo {
+        position: static;
+    }
+}
+
+/* celular */
+@media (max-width: 560px) {
+    .carrinho_pagina {
+        padding: 32px 14px;
+    }
+
+    .carrinho_pagina__titulo {
+        font-size: 26px;
+    }
+
+    .item {
+        grid-template-columns: 72px 1fr;
+        grid-template-areas:
+            "foto  info"
+            "foto  total"
+            "qtd   remover";
+    }
+
+    .item__foto {
+        width: 72px;
+        height: 72px;
+    }
+
+    .item__total {
+        text-align: left;
+    }
+}
+
+/* ---------- modal de pagamento via Pix (Bootstrap com as cores da Magnólia) ---------- */
+.btn-magnolia {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #e0679f;
+    --bs-btn-border-color: #e0679f;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #2f3354;
+    --bs-btn-hover-border-color: #2f3354;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #2f3354;
+    --bs-btn-active-border-color: #2f3354;
+    --bs-btn-focus-shadow-rgb: 224, 103, 159;
+    --bs-btn-border-radius: 24px;
+    font-weight: 600;
+}
+
+.btn-outline-magnolia {
+    --bs-btn-color: #2f3354;
+    --bs-btn-border-color: #e0679f;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #e0679f;
+    --bs-btn-hover-border-color: #e0679f;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #e0679f;
+    --bs-btn-active-border-color: #e0679f;
+    --bs-btn-focus-shadow-rgb: 224, 103, 159;
+    font-weight: 600;
+}
+
+.input-group .btn-outline-magnolia {
+    --bs-btn-border-radius: 0 12px 12px 0;
+}
+
+.modal-content {
+    border-radius: 20px;
+    color: #2f3354;
+}
+
+.modal-title {
+    font-weight: 600;
+    color: #2f3354;
+}
+
+.pix__valor {
+    font-size: 18px;
+}
+
+.pix__valor strong {
+    color: #e0679f;
+}
+
+.pix__passos {
+    padding-left: 20px;
+    color: #2f3354;
+}
+
+.pix__passos li::marker {
+    color: #e0679f;
+    font-weight: 700;
+}
+
+#chave-pix {
+    border-radius: 12px 0 0 12px;
+    border: 2px solid #e6d3dc;
+    background-color: #fbeaf2;
+    font-weight: 600;
+    color: #2f3354;
+}
+
+.pix__copiado {
+    min-height: 1.5em;
+    margin: 4px 0 8px;
+    font-size: 13px;
+    color: #1e6b3f;
+}
+
+.pix__favorecido {
+    margin: 0 0 4px;
+    font-size: 14px;
+}
+
+.pix__aviso {
+    margin: 0;
+    font-size: 12px;
+    font-style: italic;
+    color: #6b6e88;
+}
+
+/* etapa 2: compra confirmada */
+.pix__check {
+    width: 72px;
+    height: 72px;
+    margin-bottom: 8px;
+}
+
+.pix__check_fundo {
+    fill: #e4f6ec;
+}
+
+.pix__check_traco {
+    fill: none;
+    stroke: #2e9e5b;
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.pix__sucesso_titulo {
+    margin: 0 0 12px;
+    font-size: 24px;
+    font-weight: 700;
+    color: #1e6b3f;
+}

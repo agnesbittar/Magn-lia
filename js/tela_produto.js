@@ -150,6 +150,51 @@ function lerQuantidade() {
 }
 campoQuantidade.addEventListener("change", lerQuantidade);
 
+// guarda o item no carrinho (localStorage), que a página carrinho.html lê depois
+const CHAVE_CARRINHO = "magnolia_carrinho";
+
+function adicionarAoCarrinho(quantidade) {
+  let itens = [];
+  try {
+    const salvo = JSON.parse(localStorage.getItem(CHAVE_CARRINHO));
+    if (Array.isArray(salvo)) itens = salvo;
+  } catch (erro) {
+    itens = [];
+  }
+
+  // o mesmo produto com a mesma opção só soma a quantidade
+  const codigo = idProduto + "|" + opcaoAtual.rotulo;
+  const existente = itens.find(function (item) {
+    return item.codigo === codigo;
+  });
+
+  if (existente) {
+    existente.quantidade = Math.min(existente.quantidade + quantidade, 10);
+  } else {
+    itens.push({
+      codigo: codigo,
+      id: idProduto,
+      nome: produto.nome,
+      imagem: produto.imagem,
+      opcaoNome: produto.opcao,
+      opcao: opcaoAtual.rotulo,
+      preco: opcaoAtual.preco,
+      quantidade: quantidade
+    });
+  }
+
+  try {
+    localStorage.setItem(CHAVE_CARRINHO, JSON.stringify(itens));
+  } catch (erro) {
+    // sem armazenamento disponível, o carrinho simplesmente não é guardado
+  }
+}
+
+// ao clicar em "Adicionar ao carrinho", guarda o item (não depende do modal abrir)
+document.querySelector('[data-bs-target="#modalCarrinho"]').addEventListener("click", function () {
+  adicionarAoCarrinho(lerQuantidade());
+});
+
 // antes de abrir o modal, preenche com o que a pessoa escolheu
 document.getElementById("modalCarrinho").addEventListener("show.bs.modal", function () {
   const quantidade = lerQuantidade();

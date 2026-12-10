@@ -1,6 +1,5 @@
 // Dados de todos os produtos da Magnólia.
 // A página tela_produto.html lê o endereço (?produto=serum) e mostra o produto correspondente.
-// Para criar um produto novo, copie um bloco abaixo, troque a chave e preencha os dados.
 
 // selos reaproveitados: [texto do selo, texto do tooltip]
 const SELOS = {
